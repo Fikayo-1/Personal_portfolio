@@ -1,81 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Portfolio</title>
-    <!-- Fav Icon -->
-    <link rel="icon" href="./img/logo.png">
-    <!-- Bootstrap css file -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <!-- font awesome icons -->
-    <link rel="stylesheet" href="css/all.min.css">
-
-    <!-- custom css file -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Responsive styling file -->
-    <link rel="stylesheet" href="css/responsive.css">
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fikayo — Frontend &amp; Web Developer, Lagos</title>
+<meta name="description" content="Portfolio of Fikayo, a web developer in Lagos. Selected work: live client websites, e-commerce and fintech builds, and front-end projects.">
+<link rel="icon" href="./img/logo.png">
+<style>
+:root{--bg:#0b0f1a;--bg2:#10162a;--card:#141b31;--line:#243050;--ink:#eef1fb;--mut:#9aa6c9;--acc:#6ee7b7;--acc2:#38bdf8;--gold:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:#0b0f1aee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:62px;gap:20px}
+.brand{font-weight:800;text-decoration:none;font-size:1.15rem}.brand span{color:var(--acc)}
+nav{margin-left:auto;display:flex;gap:22px;font-size:.92rem;align-items:center}nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04231a!important;border:0;cursor:pointer;font-size:1rem}
+.btn.ghost{background:none;color:var(--ink)!important;border:1px solid var(--line)}.btn:hover{filter:brightness(1.08)}
+.hero{padding:90px 0 60px;background:radial-gradient(circle at 80% 0,#1b3a5c55,transparent 55%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;margin:12px 0;letter-spacing:-.035em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:1.12rem;max-width:34em}.acts{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.hero img{width:100%;max-width:340px;justify-self:center;border-radius:28px;border:1px solid var(--line);background:var(--card);padding:18px}
+.avail{display:inline-flex;gap:8px;align-items:center;margin-top:22px;color:var(--mut);font-size:.9rem}.avail i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px #6ee7b733}
+section{padding:70px 0}h2{font-size:2.1rem;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--mut);margin:0 0 30px;max-width:40em}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}.f{border:1px solid var(--line);background:none;color:var(--mut);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:.9rem}.f.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}.proj:hover{transform:translateY(-5px);border-color:#3b4d7d}
+.thumb{height:130px;display:grid;place-items:center;font-size:2.6rem;position:relative}
+.badge{position:absolute;top:12px;left:12px;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;background:#0b0f1acc;color:var(--ink)}.badge.live{color:var(--acc)}.badge.demo{color:var(--gold)}
+.body{padding:20px;display:flex;flex-direction:column;flex:1}.body h3{margin:0 0 4px;font-size:1.15rem}.body p{margin:0 0 14px;color:var(--mut);font-size:.93rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tags span{font-size:.74rem;background:#1c2644;color:#b6c3ea;padding:3px 10px;border-radius:99px}
+.links{margin-top:auto;display:flex;gap:10px}.links a{flex:1;text-align:center;text-decoration:none;font-size:.88rem;font-weight:700;padding:9px;border-radius:9px;border:1px solid var(--line)}.links a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}.links a:hover{filter:brightness(1.1)}
+.note{margin-top:20px;color:var(--mut);font-size:.88rem}
+.alt{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}.skills span{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:99px;font-size:.9rem}
+.svc{display:grid;gap:14px}.svc div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.svc b{display:block}.svc span{color:var(--mut);font-size:.92rem}
+.contact{text-align:center}.contact form{max-width:520px;margin:26px auto 0;display:grid;gap:12px;text-align:left}
+input,textarea{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}input:focus,textarea:focus{outline:2px solid var(--acc2);border-color:transparent}
+.soc{display:flex;gap:18px;justify-content:center;margin-top:22px;flex-wrap:wrap}.soc a{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mut);font-size:.88rem}
+@media(max-width:800px){.hero .wrap,.cols{grid-template-columns:1fr}nav a:not(.btn){display:none}.hero img{max-width:220px}}
+</style>
 </head>
-
 <body>
-    <header class="header-area">
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#">
-                    <img src="img/logo.png" alt="logo">
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <div class="ms-auto">
-                        <ul class="navbar-nav">
-                            <li class="nav-item">
-                                <a class="nav-link text-uppercase active" aria-current="page" href="#">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-uppercase" href="html/interests.html">Interests</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-uppercase" href="html/contact.html">Contact</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
+<header><div class="wrap"><a class="brand" href="#top">Fikayo<span>.</span></a>
+<nav><a href="#work">Selected Work</a><a href="#about">About</a><a href="#services">Services</a><a class="btn" href="#contact" style="padding:8px 18px">Hire me</a></nav></div></header>
 
-    <section class="hero-section">
-        <div class="container">
-            <div class="row">
-                <div class="hero-img col-lg-6 col-md-6">
-                    <img src="img/coding.png" alt="Hero-img">
-                </div>
-                <div class="hero-text col-lg-6 col-md-6">
-                    <h1 class="text-uppercase">Hi,</h1>
-                    <p class="text-uppercase">I'm Fikayo</p>
-                    <div class="hero-describe text-uppercase">
-                        <p class="first">Junior Frontend Developer,</p>
-                        <p class="second">learner and creative</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Web developer · Lagos, Nigeria</div>
+    <h1>I build websites and web apps that <em>people actually use.</em></h1>
+    <p>From live community platforms to e-commerce and fintech builds, I design and develop fast, mobile-friendly sites for businesses, churches, schools and startups.</p>
+    <div class="acts"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#contact">Start a project</a></div>
+    <div class="avail"><i></i> Open to freelance and full-time roles</div>
+  </div>
+  <img src="img/coding.png" alt="Illustration of a developer coding">
+</div></div>
 
+<section id="work"><div class="wrap">
+  <h2>Selected Work</h2>
+  <p class="sub">Live sites used by real people, plus larger builds and smaller front-end projects. Tap any card to open the live site or the code.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">“Client work” is in daily use by the people it was built for. “Portfolio build” projects are complete demos built to show what I can do.</p>
+</div></section>
 
+<section class="alt" id="about"><div class="wrap cols">
+  <div>
+    <h2>About me</h2>
+    <p class="sub" style="margin-bottom:16px">I'm Fikayo, a web developer who cares about clean design, clear structure and sites that load fast on any phone.</p>
+    <p style="color:var(--mut)">I have shipped live platforms for a campus ministry and a university navigation app, and I build full-stack e-commerce and repair-shop systems to sharpen the skills clients ask for. When I'm not coding I'm reading, working out or gaming.</p>
+    <h3 style="margin:26px 0 12px">Tools I use</h3>
+    <div class="skills"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Python / Flask</span><span>Bootstrap</span><span>Git &amp; GitHub</span><span>Render / Netlify</span></div>
+  </div>
+  <div id="services">
+    <h2>What I can build for you</h2>
+    <p class="sub" style="margin-bottom:18px">Typical projects I take on:</p>
+    <div class="svc">
+      <div><b>Business &amp; brand websites</b><span>Fast, responsive sites that explain what you do and get enquiries.</span></div>
+      <div><b>Online stores</b><span>Catalogues, carts, order tracking and seller/admin dashboards.</span></div>
+      <div><b>Web apps &amp; dashboards</b><span>Login systems, databases and custom tools for your team.</span></div>
+      <div><b>Redesigns &amp; fixes</b><span>Make an old site modern, mobile-friendly and fast.</span></div>
+    </div>
+  </div>
+</div></section>
 
-    <!-- Bootstrap files -->
-    <script src="js/bootstrap.bundle.min.js"></script>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p class="sub" style="margin:0 auto">Tell me about your project and I'll reply by email.</p>
+  <form id="cf">
+    <input id="n" required placeholder="Your name" aria-label="Your name">
+    <input id="e" type="email" required placeholder="Your email" aria-label="Your email">
+    <textarea id="m" rows="4" required placeholder="What would you like to build?" aria-label="Message"></textarea>
+    <button class="btn">Send message</button>
+  </form>
+  <div class="soc"><a href="mailto:alaveslegend@gmail.com">alaveslegend@gmail.com</a><a href="https://github.com/Fikayo-1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/fikayo/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+</main>
+<footer>© <span id="y"></span> Fikayo · Lagos, Nigeria</footer>
 
-    <!-- Custom js file -->
-    <script src="js/main.js"></script>
+<script>
+const gh=r=>"https://github.com/Fikayo-1/"+r;
+const P=[
+ {t:"CIM Lasustech",d:"Landing page and discipleship platform for a campus ministry: sign-up, roles, mentor assignment and dashboards.",k:"client",c:"Client work",s:"Flask · Python · SQL",i:"⛪",g:"linear-gradient(135deg,#1e3a8a,#7c3aed)",live:"https://cimlasustech.pythonanywhere.com",code:gh("cim_lasustech")},
+ {t:"Campus Navigator",d:"Campus map and navigation web app with routing, events and notifications, in use by students.",k:"client",c:"Client work",s:"Flask · JavaScript · Maps",i:"🧭",g:"linear-gradient(135deg,#065f46,#0891b2)",live:"https://lasustechnav.pythonanywhere.com",code:gh("campus_navigator")},
+ {t:"Aurora Bags & Shoes",d:"Marketplace storefront with buyer, seller and admin roles, order tracking and a help centre.",k:"build",c:"Portfolio build",s:"Node.js · JavaScript · CSS",i:"👜",g:"linear-gradient(135deg,#78350f,#d4a017)",live:"https://aurora-bagsnshoes.onrender.com",code:gh("Aurora-BagsnShoes")},
+ {t:"Fire Phones Repair",d:"Full-stack repair shop system with customer login, bookings and an admin panel.",k:"build",c:"Portfolio build",s:"React · Express · MongoDB",i:"📱",g:"linear-gradient(135deg,#7f1d1d,#ea580c)",live:"https://fire-phones-repair-store.onrender.com",code:gh("Fire-phones-repair-store")},
+ {t:"OPay Replica",d:"Pixel-focused fintech app interface: wallet, transfers and responsive layouts.",k:"build",c:"Portfolio build",s:"HTML · CSS · JavaScript",i:"💳",g:"linear-gradient(135deg,#047857,#10b981)",live:"https://opay-replica.netlify.app",code:gh("Opay_Clone")},
+ {t:"Evercare Hospital",d:"Modern hospital website with departments, doctors and an appointment request form.",k:"web",c:"Website design",s:"HTML · CSS · JavaScript",i:"🏥",g:"linear-gradient(135deg,#0e7490,#14b8a6)",live:"https://envatomarket.onrender.com",code:gh("Envatomarket")},
+ {t:"Pagewise Books",d:"Online bookstore with search, category filters and a working cart.",k:"web",c:"Website design",s:"HTML · CSS · JavaScript",i:"📚",g:"linear-gradient(135deg,#9a3412,#f59e0b)",live:"https://books-site.onrender.com",code:gh("Books-Site")},
+ {t:"DailyTuition",d:"Landing page for a home and online tutoring service with pricing and booking form.",k:"web",c:"Website design",s:"HTML · CSS · JavaScript",i:"🎓",g:"linear-gradient(135deg,#3730a3,#6366f1)",live:"https://daily-tuition-portfolio.onrender.com",code:gh("Daily_tuition_portfolio")},
+ {t:"Blackjack",d:"Playable blackjack with dealer logic, betting and a chip balance.",k:"js",c:"JS mini-app",s:"JavaScript",i:"🃏",g:"linear-gradient(135deg,#064e3b,#16a34a)",live:"https://blackjack-game-l2rh.onrender.com",code:gh("Blackjack-game")},
+ {t:"Calculator",d:"Clean calculator with keyboard support and chained operations.",k:"js",c:"JS mini-app",s:"JavaScript",i:"🧮",g:"linear-gradient(135deg,#1e293b,#f59e0b)",live:"https://calculator-app-cuq5.onrender.com",code:gh("Calculator-App")},
+ {t:"Rock Paper Scissors",d:"Quick game against the computer with a running scoreboard.",k:"js",c:"JS mini-app",s:"JavaScript",i:"✊",g:"linear-gradient(135deg,#4c1d95,#a78bfa)",live:"https://rock-paper-scissors-game-i4hc.onrender.com",code:gh("Rock_Paper_Scissors-game")},
+ {t:"Passenger Counter",d:"Tally counter that saves entries between visits, built for bus conductors.",k:"js",c:"JS mini-app",s:"JavaScript · localStorage",i:"🚌",g:"linear-gradient(135deg,#0f766e,#2dd4bf)",live:"https://passenger-counter-app-nbgh.onrender.com",code:gh("Passenger-Counter-App")}
+];
+const F=[["all","All"],["client","Client work"],["build","Portfolio builds"],["web","Website designs"],["js","JS mini-apps"]];
+let cur="all";
+const $=id=>document.getElementById(id);
+function draw(){
+  $("filters").innerHTML=F.map(([k,l])=>`<button class="f ${k===cur?"on":""}" data-k="${k}">${l}</button>`).join("");
+  $("grid").innerHTML=P.filter(p=>cur==="all"||p.k===cur).map(p=>`<article class="proj"><div class="thumb" style="background:${p.g}"><span class="badge ${p.k==="client"?"live":p.k==="build"?"demo":""}">${p.k==="client"?"● In use":p.c}</span>${p.i}</div><div class="body"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.s.split(" · ").map(x=>`<span>${x}</span>`).join("")}</div><div class="links"><a href="${p.live}" target="_blank" rel="noopener">View live ↗</a><a href="${p.code}" target="_blank" rel="noopener">Code</a></div></div></article>`).join("");
+}
+$("filters").onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;draw()}};
+$("cf").onsubmit=e=>{e.preventDefault();const b=encodeURIComponent("Hi Fikayo,\n\n"+$("m").value+"\n\nFrom: "+$("n").value+" ("+$("e").value+")");location.href="mailto:alaveslegend@gmail.com?subject="+encodeURIComponent("Project enquiry from "+$("n").value)+"&body="+b};
+$("y").textContent=new Date().getFullYear();
+draw();
+</script>
 </body>
-
 </html>
